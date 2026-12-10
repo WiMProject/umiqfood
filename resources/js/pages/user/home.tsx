@@ -323,10 +323,10 @@ export default function UserHome() {
                             </p>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2.5">
+                        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                             <Button
                                 asChild
-                                className="h-11 gap-2 rounded-xl bg-white px-5 text-emerald-700 shadow-sm hover:bg-emerald-50"
+                                className="h-11 w-full justify-center gap-2 rounded-xl bg-white px-5 text-emerald-700 shadow-sm hover:bg-emerald-50 sm:w-auto"
                             >
                                 <Link href="/akun?tab=keranjang">
                                     <ShoppingBag className="size-4" />
@@ -339,7 +339,7 @@ export default function UserHome() {
                             <Button
                                 asChild
                                 variant="outline"
-                                className="h-11 gap-2 rounded-xl border-white/30 bg-white/10 px-5 text-white backdrop-blur hover:bg-white/20 hover:text-white"
+                                className="h-11 w-full justify-center gap-2 rounded-xl border-white/30 bg-white/10 px-5 text-white backdrop-blur hover:bg-white/20 hover:text-white sm:w-auto"
                             >
                                 <Link href="/akun?tab=pesanan">
                                     <ClipboardList className="size-4" />
@@ -460,12 +460,12 @@ export default function UserHome() {
                                 )}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                                 <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                         <Button
                                             variant="outline"
-                                            className="h-11 gap-2 rounded-xl bg-background"
+                                            className="h-11 flex-1 gap-2 rounded-xl bg-background sm:flex-none"
                                         >
                                             <ArrowUpDown className="size-4" />
                                             {labelUrutan}
@@ -617,7 +617,7 @@ export default function UserHome() {
                             }
                         />
                     ) : (
-                        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                             {hasil.map((item) => {
                                 const habis = item.porsi_tersedia < 1;
                                 const sedangMenambah = menambah === item.id;
@@ -649,7 +649,7 @@ export default function UserHome() {
                                         }}
                                         className="group cursor-pointer overflow-hidden rounded-2xl border-border/70 p-0 shadow-sm transition duration-300 outline-none hover:-translate-y-1 hover:border-emerald-300/70 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:hover:border-emerald-800"
                                     >
-                                        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                                        <div className="relative aspect-[16/10] overflow-hidden bg-muted sm:aspect-[4/3]">
                                             {item.foto_url ? (
                                                 <img
                                                     src={item.foto_url}
@@ -695,7 +695,7 @@ export default function UserHome() {
                                             </div>
                                         </div>
 
-                                        <div className="flex flex-col p-4">
+                                        <div className="flex flex-col p-3.5 sm:p-4">
                                             <div className="flex items-start justify-between gap-3">
                                                 <h3 className="text-base font-bold tracking-tight">
                                                     {item.nama}
@@ -785,7 +785,7 @@ export default function UserHome() {
                         }
                     />
 
-                    <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="mt-6 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
                         {[
                             {
                                 nomor: '1',
@@ -814,13 +814,13 @@ export default function UserHome() {
                         ].map((langkah, index) => (
                             <div
                                 key={langkah.nomor}
-                                className="relative rounded-2xl border border-border/70 bg-card/80 p-4 transition hover:border-emerald-300/60 hover:shadow-md dark:hover:border-emerald-800"
+                                className="relative rounded-2xl border border-border/70 bg-card/80 p-3.5 transition hover:border-emerald-300/60 hover:shadow-md sm:p-4 dark:hover:border-emerald-800"
                             >
                                 {index < 3 && (
                                     <ChevronRight className="absolute top-1/2 -right-3.5 hidden size-5 -translate-y-1/2 text-emerald-500/60 lg:block" />
                                 )}
-                                <div className="flex items-center gap-3">
-                                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                                <div className="flex items-center gap-2.5">
+                                    <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm sm:size-9">
                                         <langkah.icon className="size-4" />
                                     </span>
                                     <span className="text-[10px] font-bold tracking-widest text-emerald-600 uppercase dark:text-emerald-400">
@@ -841,26 +841,30 @@ export default function UserHome() {
                         pengaturanToko?.jam_buka ||
                         pengaturanToko?.maps_url ||
                         pengaturanToko?.whatsapp) && (
-                        <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200/60 bg-emerald-50/60 px-4 py-3 text-xs text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/25 dark:text-emerald-200">
-                            {pengaturanToko?.alamat && (
-                                <span className="inline-flex items-center gap-1.5">
-                                    <MapPin className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                                    {pengaturanToko.alamat}
-                                </span>
-                            )}
-                            {pengaturanToko?.jam_buka && (
-                                <span className="inline-flex items-center gap-1.5">
-                                    <Clock className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                                    {pengaturanToko.jam_buka}
-                                    {pengaturanToko.jam_tutup
-                                        ? ` – ${pengaturanToko.jam_tutup}`
-                                        : ''}
-                                    {pengaturanToko.hari_tutup
-                                        ? ` · Tutup ${pengaturanToko.hari_tutup}`
-                                        : ''}
-                                </span>
-                            )}
-                            <div className="ml-auto flex flex-wrap gap-2">
+                        <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-emerald-200/60 bg-emerald-50/60 px-4 py-3 text-xs text-emerald-900 sm:flex-row sm:flex-wrap sm:items-center dark:border-emerald-900/60 dark:bg-emerald-950/25 dark:text-emerald-200">
+                            <div className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+                                {pengaturanToko?.alamat && (
+                                    <span className="inline-flex items-start gap-1.5 sm:items-center">
+                                        <MapPin className="mt-0.5 size-3.5 shrink-0 text-emerald-600 sm:mt-0 dark:text-emerald-400" />
+                                        <span className="min-w-0">
+                                            {pengaturanToko.alamat}
+                                        </span>
+                                    </span>
+                                )}
+                                {pengaturanToko?.jam_buka && (
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <Clock className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                                        {pengaturanToko.jam_buka}
+                                        {pengaturanToko.jam_tutup
+                                            ? ` – ${pengaturanToko.jam_tutup}`
+                                            : ''}
+                                        {pengaturanToko.hari_tutup
+                                            ? ` · Tutup ${pengaturanToko.hari_tutup}`
+                                            : ''}
+                                    </span>
+                                )}
+                            </div>
+                            <div className="flex flex-wrap gap-2 sm:ml-auto">
                                 {pengaturanToko?.maps_url && (
                                     <a
                                         href={pengaturanToko.maps_url}

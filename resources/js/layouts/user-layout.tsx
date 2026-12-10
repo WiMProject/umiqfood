@@ -361,8 +361,11 @@ export default function UserLayout({
             <main className="flex-1 pb-20 md:pb-0">{children}</main>
 
             {/* Bottom navigation (mobile) */}
-            <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/95 px-2 py-1.5 backdrop-blur md:hidden">
-                <div className="mx-auto flex max-w-lg items-center justify-around">
+            <nav
+                aria-label="Navigasi utama"
+                className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/95 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden"
+            >
+                <div className="mx-auto flex max-w-lg items-center justify-around gap-1">
                     {navigasi.map((item) => (
                         <Link
                             key={item.label}
@@ -370,7 +373,7 @@ export default function UserLayout({
                             className={cn(
                                 'relative flex flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[10px] font-medium transition',
                                 item.aktif
-                                    ? 'text-emerald-700 dark:text-emerald-300'
+                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
                                     : 'text-muted-foreground hover:text-foreground',
                             )}
                         >
@@ -389,7 +392,7 @@ export default function UserLayout({
             </nav>
 
             <footer className="border-t border-border/70 bg-muted/30">
-                <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:px-6">
+                <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 pt-6 pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-center text-xs text-muted-foreground sm:flex-row sm:px-6 sm:pb-6 sm:text-left sm:text-sm">
                     <p>
                         © {new Date().getFullYear()} UmiqFood. Masakan rumahan,
                         diambil saat siap.
