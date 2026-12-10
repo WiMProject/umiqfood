@@ -3,13 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class StrukController extends Controller
 {
-    public function show(Request $request, Order $order): \Illuminate\Contracts\View\View
+    public function show(Request $request, Order $order): View
     {
         $user = $request->user();
 

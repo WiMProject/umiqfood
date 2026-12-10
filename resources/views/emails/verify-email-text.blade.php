@@ -9,5 +9,5 @@ Tautan ini berlaku selama 60 menit. Kalau sudah kadaluarsa, minta tautan baru le
 
 Kalau kamu tidak merasa mendaftar di UmiqFood, abaikan email ini saja.
 
-© {{ date('Y') }} UmiqFood — masakan rumahan, diambil saat siap.
+© {{ date('Y') }} UmiqFood. Masakan rumahan, diambil saat siap.
 Bayar cash atau QRIS · tanpa biaya antar.

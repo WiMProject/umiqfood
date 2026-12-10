@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import AuthShowcase, { AuthShowcaseBackdrop } from '@/components/auth-showcase';
 import { Button } from '@/components/ui/button';
+import { Sparkles } from '@/components/ui/sparkles';
 import { useAppearance } from '@/hooks/use-appearance';
 import type {
     AuthLayoutProps,
@@ -74,7 +75,12 @@ export default function AuthSimpleLayout({
                 </p>
             </aside>
 
-            <main className="relative flex min-h-svh flex-col overflow-hidden bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.08),transparent_42%)] px-4 py-8 sm:px-6 lg:overflow-y-auto lg:px-10 lg:py-10 dark:bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.12),transparent_42%)]">
+            <main className="relative isolate flex min-h-svh flex-col overflow-hidden bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.08),transparent_42%)] px-4 py-8 sm:px-6 lg:overflow-y-auto lg:px-10 lg:py-10 dark:bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.12),transparent_42%)]">
+                <Sparkles
+                    className="pointer-events-none absolute inset-0 -z-10 opacity-70"
+                    particleDensity={40}
+                    speed={0.26}
+                />
                 <AuthShowcaseBackdrop showcase={authShowcase} />
 
                 <div className="pointer-events-none absolute -top-28 -right-28 size-72 rounded-full bg-emerald-500/10 blur-3xl lg:hidden" />

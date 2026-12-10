@@ -64,7 +64,12 @@ interface Props {
         keluar: number;
         porsi_terjual: number;
     };
-    filters: { jenis: string; sumber: string; dari: string; sampai: string };
+    filters: {
+        jenis: string | null;
+        sumber: string | null;
+        dari: string | null;
+        sampai: string | null;
+    };
     jenisList: Opsi[];
     sumberList: Opsi[];
 }
@@ -103,6 +108,29 @@ function formatWaktu(value: string): string {
     return tanggal.toLocaleString('id-ID', {
         dateStyle: 'medium',
         timeStyle: 'short',
+    });
+}
+
+function formatTanggal(value: string): string {
+    const tanggal = tanggalDari(value);
+
+    if (!tanggal) {
+        return '-';
+    }
+
+    return tanggal.toLocaleDateString('id-ID', { dateStyle: 'medium' });
+}
+
+function formatJam(value: string): string {
+    const tanggal = tanggalDari(value);
+
+    if (!tanggal) {
+        return '';
+    }
+
+    return tanggal.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
     });
 }
 
@@ -218,37 +246,44 @@ function BarisTabel({ mutasi }: { mutasi: Mutasi }) {
 
     return (
         <tr className="border-t border-border/60 transition-colors hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20">
-            <td className="px-3 py-3 align-middle text-xs whitespace-nowrap text-muted-foreground">
-                {formatWaktu(mutasi.created_at)}
+            <td className="px-4 py-3 align-middle text-xs whitespace-nowrap">
+                <span className="block font-medium text-foreground">
+                    {formatTanggal(mutasi.created_at)}
+                </span>
+                <span className="block text-[11px] text-muted-foreground tabular-nums">
+                    {formatJam(mutasi.created_at)}
+                </span>
             </td>
-            <td className="px-3 py-3 align-middle">
+            <td className="px-4 py-3 align-middle">
                 <StatusPill tone={gaya.tone} icon={Icon}>
                     {mutasi.jenis_label}
                 </StatusPill>
             </td>
-            <td className="px-3 py-3 align-middle text-xs font-medium whitespace-nowrap">
+            <td className="px-4 py-3 align-middle text-xs font-medium whitespace-nowrap">
                 {mutasi.sumber_label}
             </td>
-            <td className="px-3 py-3 align-middle">
-                <p className="text-xs font-semibold text-foreground">
+            <td className="max-w-56 px-4 py-3 align-middle">
+                <p className="truncate text-xs font-semibold text-foreground">
                     {namaItem(mutasi)}
                 </p>
                 {mutasi.order && (
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="truncate text-[10px] text-muted-foreground">
                         {mutasi.order.kode}
                     </p>
                 )}
             </td>
-            <td className="px-3 py-3 align-middle text-xs font-bold whitespace-nowrap tabular-nums">
+            <td className="px-4 py-3 text-right align-middle text-xs font-bold whitespace-nowrap tabular-nums">
                 <span className={gaya.teks}>{jumlahMutasi(mutasi)}</span>
             </td>
-            <td className="px-3 py-3 align-middle text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+            <td className="px-4 py-3 text-right align-middle text-xs whitespace-nowrap text-muted-foreground tabular-nums">
                 {mutasi.harga_satuan !== null
                     ? formatRupiah(Math.round(mutasi.harga_satuan))
                     : '-'}
             </td>
-            <td className="px-3 py-3 align-middle text-xs whitespace-nowrap text-muted-foreground">
-                {mutasi.user?.name ?? '-'}
+            <td className="max-w-32 px-4 py-3 align-middle text-xs whitespace-nowrap text-muted-foreground">
+                <span className="block truncate">
+                    {mutasi.user?.name ?? '-'}
+                </span>
             </td>
         </tr>
     );
@@ -261,16 +296,16 @@ export default function AdminStokMutasiIndex({
     jenisList,
     sumberList,
 }: Props) {
-    const [jenis, setJenis] = useState(filters.jenis);
-    const [sumber, setSumber] = useState(filters.sumber);
-    const [dari, setDari] = useState(filters.dari);
-    const [sampai, setSampai] = useState(filters.sampai);
+    const [jenis, setJenis] = useState(filters.jenis ?? '');
+    const [sumber, setSumber] = useState(filters.sumber ?? '');
+    const [dari, setDari] = useState(filters.dari ?? '');
+    const [sampai, setSampai] = useState(filters.sampai ?? '');
 
     useEffect(() => {
-        setJenis(filters.jenis);
-        setSumber(filters.sumber);
-        setDari(filters.dari);
-        setSampai(filters.sampai);
+        setJenis(filters.jenis ?? '');
+        setSumber(filters.sumber ?? '');
+        setDari(filters.dari ?? '');
+        setSampai(filters.sampai ?? '');
     }, [filters]);
 
     const jumlahFilterAktif = [jenis, sumber, dari, sampai].filter(
@@ -336,11 +371,11 @@ export default function AdminStokMutasiIndex({
             <Head title="Mutasi Stok" />
 
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-6 sm:gap-6 sm:px-6 lg:px-8">
-                <div className="flex flex-col gap-1.5 text-center">
-                    <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                <div className="flex flex-col gap-1">
+                    <h1 className="text-2xl font-bold tracking-tight text-foreground">
                         Riwayat Mutasi Stok
                     </h1>
-                    <p className="mx-auto max-w-2xl text-[12px] leading-relaxed text-muted-foreground sm:text-sm">
+                    <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
                         Lacak setiap perubahan stok bahan baku dan porsi menu,
                         mulai dari pembelian sampai pembayaran.
                     </p>
@@ -403,9 +438,9 @@ export default function AdminStokMutasiIndex({
                         )}
                     </div>
 
-                    <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-end">
-                        <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                            <div className="grid gap-1.5">
+                    <div className="flex flex-col gap-4 p-4 xl:flex-row xl:items-end">
+                        <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                            <div className="grid min-w-0 gap-1.5">
                                 <Label
                                     htmlFor="filter-jenis"
                                     className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase"
@@ -436,7 +471,7 @@ export default function AdminStokMutasiIndex({
                                     </SelectContent>
                                 </Select>
                             </div>
-                            <div className="grid gap-1.5">
+                            <div className="grid min-w-0 gap-1.5">
                                 <Label
                                     htmlFor="filter-sumber"
                                     className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase"
@@ -469,7 +504,7 @@ export default function AdminStokMutasiIndex({
                                     </SelectContent>
                                 </Select>
                             </div>
-                            <div className="grid gap-1.5">
+                            <div className="grid min-w-0 gap-1.5">
                                 <Label
                                     htmlFor="filter-dari"
                                     className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase"
@@ -485,7 +520,7 @@ export default function AdminStokMutasiIndex({
                                     }
                                 />
                             </div>
-                            <div className="grid gap-1.5">
+                            <div className="grid min-w-0 gap-1.5">
                                 <Label
                                     htmlFor="filter-sampai"
                                     className="text-[11px] font-semibold tracking-wide text-muted-foreground uppercase"
@@ -503,7 +538,7 @@ export default function AdminStokMutasiIndex({
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2 sm:flex">
+                        <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-end xl:justify-start">
                             <Button
                                 type="submit"
                                 className="h-10 gap-2 rounded-xl bg-emerald-600 px-5 font-semibold text-white shadow-sm hover:bg-emerald-700"
@@ -558,30 +593,20 @@ export default function AdminStokMutasiIndex({
                         </div>
                     ) : (
                         <>
-                            <table className="hidden w-full min-w-[900px] border-collapse text-center text-sm lg:table">
+                            <table className="hidden w-full min-w-[860px] border-collapse text-left text-sm xl:table">
                                 <thead className="bg-muted/40">
                                     <tr>
-                                        <TableHead align="center">
-                                            Waktu
-                                        </TableHead>
-                                        <TableHead align="center">
-                                            Jenis
-                                        </TableHead>
-                                        <TableHead align="center">
-                                            Sumber
-                                        </TableHead>
-                                        <TableHead align="center">
-                                            Bahan / Menu
-                                        </TableHead>
-                                        <TableHead align="center">
+                                        <TableHead>Waktu</TableHead>
+                                        <TableHead>Jenis</TableHead>
+                                        <TableHead>Sumber</TableHead>
+                                        <TableHead>Bahan / Menu</TableHead>
+                                        <TableHead align="right">
                                             Jumlah
                                         </TableHead>
-                                        <TableHead align="center">
-                                            Nilai Satuan
+                                        <TableHead align="right">
+                                            Nilai satuan
                                         </TableHead>
-                                        <TableHead align="center">
-                                            Petugas
-                                        </TableHead>
+                                        <TableHead>Petugas</TableHead>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -594,7 +619,7 @@ export default function AdminStokMutasiIndex({
                                 </tbody>
                             </table>
 
-                            <div className="divide-y divide-border/60 lg:hidden">
+                            <div className="divide-y divide-border/60 xl:hidden">
                                 {movements.map((mutasi) => (
                                     <KartuMutasi
                                         key={mutasi.id}

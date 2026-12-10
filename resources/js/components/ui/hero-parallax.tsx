@@ -85,6 +85,8 @@ export function HeroParallax({
             <div className="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full bg-emerald-200/40 blur-3xl dark:bg-emerald-600/10" />
             <div className="pointer-events-none absolute top-1/3 -left-32 size-96 rounded-full bg-teal-200/40 blur-3xl dark:bg-teal-600/10" />
 
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[26rem] bg-gradient-to-b from-background via-background/90 to-transparent" />
+
             {header && (
                 <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-12 pb-6 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
                     {header}

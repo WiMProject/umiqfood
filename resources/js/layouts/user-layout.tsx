@@ -14,6 +14,7 @@ import { useState } from 'react';
 import { cn } from 'cn';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Sparkles } from '@/components/ui/sparkles';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -88,7 +89,12 @@ export default function UserLayout({
     const inisial = auth.user?.name?.charAt(0).toUpperCase() ?? 'U';
 
     return (
-        <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <div className="relative isolate flex min-h-screen flex-col bg-background text-foreground">
+            <Sparkles
+                className="fixed inset-0 -z-10 opacity-70"
+                particleDensity={60}
+                speed={0.3}
+            />
             <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
                 <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
                     <Link
@@ -385,7 +391,7 @@ export default function UserLayout({
             <footer className="border-t border-border/70 bg-muted/30">
                 <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:px-6">
                     <p>
-                        © {new Date().getFullYear()} UmiqFood — masakan rumahan,
+                        © {new Date().getFullYear()} UmiqFood. Masakan rumahan,
                         diambil saat siap.
                     </p>
                     <p className="flex items-center gap-1.5">

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, UtensilsCrossed } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { cn } from 'cn';
 import type { MasakanFoto } from '@/types';
@@ -73,8 +73,8 @@ export function MenuPhotoGallery({
                     />
                 ) : (
                     <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.3),transparent_55%),radial-gradient(circle_at_75%_80%,rgba(20,184,166,0.26),transparent_50%)]">
-                        <span className="text-6xl drop-shadow-sm">
-                            {icon ?? '🍱'}
+                        <span className="text-emerald-500/80 drop-shadow-sm">
+                            {icon ?? <UtensilsCrossed className="size-14" />}
                         </span>
                     </div>
                 )}

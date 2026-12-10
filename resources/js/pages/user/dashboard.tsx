@@ -448,7 +448,7 @@ export default function UserDashboard() {
                             className="gap-1.5 self-start border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-700 sm:self-auto dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300"
                         >
                             <MapPin className="size-3.5" />
-                            Pickup di outlet · tanpa antar
+                            Ambil di outlet, tanpa biaya antar
                         </Badge>
                     }
                 />
@@ -803,9 +803,8 @@ export default function UserDashboard() {
                                                 Belum ada pesanan aktif
                                             </p>
                                             <p className="mt-1 text-sm text-muted-foreground">
-                                                Yuk pilih menu, pesan, lalu
-                                                ambil saat siap. Tanpa biaya
-                                                antar.
+                                                Pilih menu, pesan, lalu ambil
+                                                saat siap. Tanpa biaya antar.
                                             </p>
                                         </div>
                                         <Button
@@ -1123,8 +1122,9 @@ export default function UserDashboard() {
                                                             <span className="text-2xl">
                                                                 {item.masakan
                                                                     ?.kategori
-                                                                    ?.icon ??
-                                                                    '🍱'}
+                                                                    ?.icon ?? (
+                                                                    <ChefHat className="size-6 text-emerald-500" />
+                                                                )}
                                                             </span>
                                                         )}
                                                     </div>

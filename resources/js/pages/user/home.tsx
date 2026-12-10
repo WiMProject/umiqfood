@@ -32,6 +32,8 @@ import { EmptyState, FilterChip, SectionHeading } from '@/components/user-ui';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Sparkles as SparklesLayer } from '@/components/ui/sparkles';
+import { Spotlight } from '@/components/ui/spotlight';
 import {
     Dialog,
     DialogContent,
@@ -291,17 +293,25 @@ export default function UserHome() {
             <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6">
                 {/* Sapaan + pickup info */}
                 <section className="relative overflow-hidden rounded-3xl border border-emerald-200/60 bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-700 px-6 py-8 text-white shadow-xl shadow-emerald-950/10 sm:px-10 sm:py-10 dark:border-emerald-900/60">
-                    <div className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-white/10 blur-2xl" />
-                    <div className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-amber-300/20 blur-3xl" />
+                    <Spotlight
+                        className="-top-48 -left-24 w-[32rem]"
+                        fill="rgba(255, 255, 255, 0.8)"
+                    />
+                    <SparklesLayer
+                        className="opacity-90"
+                        particleDensity={85}
+                        particleColor="#d1fae5"
+                        speed={0.32}
+                    />
 
                     <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                         <div className="max-w-xl">
                             <Badge className="mb-4 gap-1.5 border-0 bg-white/15 px-3 py-1.5 text-white backdrop-blur">
                                 <MapPin className="size-3.5" />
-                                Pickup only · ambil saat siap
+                                Ambil di outlet, saat pesanan siap
                             </Badge>
                             <p className="text-sm font-medium text-emerald-100">
-                                Selamat datang kembali 👋
+                                Selamat datang kembali
                             </p>
                             <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
                                 Halo, {auth.user?.name ?? 'Sahabat Umiq'}!
@@ -649,9 +659,11 @@ export default function UserHome() {
                                                 />
                                             ) : (
                                                 <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.28),transparent_55%),radial-gradient(circle_at_75%_80%,rgba(20,184,166,0.24),transparent_50%)]">
-                                                    <span className="text-5xl drop-shadow-sm">
-                                                        {item.kategori?.icon ??
-                                                            '🍱'}
+                                                    <span className="text-emerald-500/80">
+                                                        {item.kategori
+                                                            ?.icon ?? (
+                                                            <UtensilsCrossed className="size-12" />
+                                                        )}
                                                     </span>
                                                 </div>
                                             )}
@@ -763,7 +775,7 @@ export default function UserHome() {
                     <SectionHeading
                         eyebrow="Cara ambil"
                         title="Pesan, masak, lalu ambil di outlet"
-                        description="Tanpa antre, tanpa biaya antar — ambil begitu pesanan siap."
+                        description="Tanpa antre, tanpa biaya antar. Ambil begitu pesanan siap."
                         icon={MapPin}
                         action={
                             <Badge className="gap-1.5 self-start border-0 bg-emerald-600 text-white shadow-sm sm:self-auto">
@@ -956,7 +968,7 @@ export default function UserHome() {
                                     <span className="text-2xl font-extrabold tracking-tight">
                                         {jumlahUlasan(detail) > 0
                                             ? rataRating(detail).toFixed(1)
-                                            : '—'}
+                                            : '-'}
                                     </span>
                                     <div>
                                         <Bintang nilai={rataRating(detail)} />
@@ -1009,7 +1021,7 @@ export default function UserHome() {
                                         {detail.porsi_tersedia < 1
                                             ? 'Coba menu lain atau cek lagi besok ya.'
                                             : detail.porsi_tersedia <= 3
-                                              ? 'Tinggal sedikit — amankan porsimu sekarang.'
+                                              ? 'Tinggal sedikit, amankan porsimu sekarang.'
                                               : 'Porsi terbatas dan dimasak fresh setelah dipesan.'}
                                     </p>
                                 </div>
@@ -1256,7 +1268,8 @@ export default function UserHome() {
                                                 <p className="mt-0.5 text-xs text-muted-foreground">
                                                     Ulasan terbuka setelah
                                                     pesananmu berstatus selesai.
-                                                    Yuk pesan menu ini dulu!
+                                                    Pesan menu ini untuk mulai
+                                                    berkomentar.
                                                 </p>
                                             </div>
                                         </div>

@@ -128,7 +128,7 @@ export function PublicMenuDialog({
                                 <span className="text-2xl font-extrabold tracking-tight">
                                     {jumlahUlasan > 0
                                         ? rataRating.toFixed(1)
-                                        : '—'}
+                                        : '-'}
                                 </span>
                                 <div>
                                     <RatingStars value={rataRating} />
@@ -180,7 +180,7 @@ export function PublicMenuDialog({
                                     {habis
                                         ? 'Coba menu lain atau cek lagi besok ya.'
                                         : tersedia <= 3
-                                          ? 'Tinggal sedikit — amankan porsimu sekarang.'
+                                          ? 'Tinggal sedikit, amankan porsimu sekarang.'
                                           : 'Porsi terbatas dan dimasak fresh setelah dipesan.'}
                                 </p>
                             </div>

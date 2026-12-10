@@ -26,6 +26,8 @@ import { dashboard } from '@/routes';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Sparkles } from '@/components/ui/sparkles';
+import { Spotlight } from '@/components/ui/spotlight';
 import {
     ChartContainer,
     ChartTooltip,
@@ -391,38 +393,50 @@ export default function Dashboard({
             <Head title="Dashboard Admin" />
 
             <div className="flex flex-col gap-5 p-4 sm:p-6">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
-                        <p className="text-[11px] font-semibold tracking-[0.2em] text-emerald-600 uppercase dark:text-emerald-400">
-                            Dashboard admin
-                        </p>
-                        <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                            Selamat datang, Admin! 🍱
-                        </h1>
-                        <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-                            Pantau menu, pesanan, dan pembayaran pickup dari
-                            satu tempat.
-                        </p>
-                    </div>
+                <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card p-5 sm:p-6">
+                    <Spotlight
+                        className="-top-72 right-0 left-auto w-[36rem]"
+                        fill="rgba(16, 185, 129, 0.55)"
+                    />
+                    <Sparkles
+                        className="opacity-80"
+                        particleDensity={80}
+                        particleColor="#34d399"
+                        speed={0.3}
+                    />
+                    <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                        <div>
+                            <p className="text-[11px] font-semibold tracking-[0.2em] text-emerald-600 uppercase dark:text-emerald-400">
+                                Dashboard admin
+                            </p>
+                            <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                                Selamat datang, Admin
+                            </h1>
+                            <p className="mt-1 max-w-xl text-sm text-muted-foreground">
+                                Pantau menu, pesanan, dan pembayaran pickup dari
+                                satu tempat.
+                            </p>
+                        </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                        <Badge
-                            variant="outline"
-                            className="gap-1.5 rounded-full border-border/70 bg-card px-3 py-1.5 text-xs font-medium"
-                        >
-                            <CalendarDays className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                            {tanggalHariIni}
-                        </Badge>
-                        <Button
-                            asChild
-                            size="sm"
-                            className="gap-1.5 rounded-full bg-emerald-600 px-4 text-white hover:bg-emerald-700"
-                        >
-                            <Link href="/pesanan">
-                                Lihat pesanan
-                                <ArrowRight className="size-3.5" />
-                            </Link>
-                        </Button>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Badge
+                                variant="outline"
+                                className="gap-1.5 rounded-full border-border/70 bg-card px-3 py-1.5 text-xs font-medium"
+                            >
+                                <CalendarDays className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                                {tanggalHariIni}
+                            </Badge>
+                            <Button
+                                asChild
+                                size="sm"
+                                className="gap-1.5 rounded-full bg-emerald-600 px-4 text-white hover:bg-emerald-700"
+                            >
+                                <Link href="/pesanan">
+                                    Lihat pesanan
+                                    <ArrowRight className="size-3.5" />
+                                </Link>
+                            </Button>
+                        </div>
                     </div>
                 </div>
 

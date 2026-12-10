@@ -33,7 +33,7 @@ const DateInput = React.forwardRef<
     };
 
     return (
-        <div className={cn('group relative', className)}>
+        <div className={cn('group relative w-full min-w-0', className)}>
             <CalendarDays className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-emerald-600/70 transition-colors group-focus-within:text-emerald-600 dark:text-emerald-400/80" />
             <input
                 ref={inputRef}

@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Kupon;
 use App\Models\CartItem;
+use App\Models\Kupon;
 use App\Models\Masakan;
 use App\Models\Order;
 use App\Models\Payment;

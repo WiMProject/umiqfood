@@ -136,7 +136,7 @@ export default function InventoriIndex({ bahanBakus, stats }: Props) {
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                            Inventori Bahan Baku 📦
+                            Inventori Bahan Baku
                         </h1>
                         <p className="text-sm text-gray-500">
                             Catat pasokan bahan mentah yang dipakai untuk

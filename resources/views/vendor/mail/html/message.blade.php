@@ -24,7 +24,7 @@ Pickup only · tanpa biaya antar
 {{-- Footer --}}
 <x-slot:footer>
 <x-mail::footer>
-© {{ date('Y') }} UmiqFood — masakan rumahan, diambil saat siap.<br>
+© {{ date('Y') }} UmiqFood. Masakan rumahan, diambil saat siap.<br>
 Bayar cash atau QRIS · tanpa biaya antar
 </x-mail::footer>
 </x-slot:footer>

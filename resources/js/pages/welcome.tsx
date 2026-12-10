@@ -40,8 +40,10 @@ import { PublicMenuDialog } from '@/components/public-menu-dialog';
 import { RatingStars } from '@/components/rating-stars';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { BentoCard, BentoGrid } from '@/components/ui/bento-grid';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { CardSpotlight } from '@/components/ui/card-spotlight';
 import {
     Dialog,
     DialogContent,
@@ -93,6 +95,8 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Sparkles as SparklesLayer } from '@/components/ui/sparkles';
+import { Spotlight } from '@/components/ui/spotlight';
 import { Spinner } from '@/components/ui/spinner';
 import { useAppearance } from '@/hooks/use-appearance';
 import type {
@@ -294,128 +298,132 @@ function MenuCard({
     const rata = Number(item.reviews_avg_rating ?? 0);
 
     return (
-        <Card
-            role="button"
-            tabIndex={0}
-            aria-label={`Lihat detail ${item.nama}`}
-            onClick={() => onDetail(item)}
-            onKeyDown={(event) => {
-                if (event.target !== event.currentTarget) {
-                    return;
-                }
+        <CardSpotlight className="rounded-xl border-border/70 p-0 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-300/70 hover:shadow-xl hover:shadow-emerald-900/5 dark:hover:border-emerald-800">
+            <Card
+                role="button"
+                tabIndex={0}
+                aria-label={`Lihat detail ${item.nama}`}
+                onClick={() => onDetail(item)}
+                onKeyDown={(event) => {
+                    if (event.target !== event.currentTarget) {
+                        return;
+                    }
 
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onDetail(item);
-                }
-            }}
-            className="group flex cursor-pointer flex-col gap-0 overflow-hidden border-border/70 p-0 shadow-sm transition duration-300 outline-none hover:-translate-y-1 hover:border-emerald-300/70 hover:shadow-xl hover:shadow-emerald-900/5 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:hover:border-emerald-800"
-        >
-            <div className="relative">
-                <FotoMenu
-                    src={item.foto_url}
-                    alt={item.nama}
-                    className={`aspect-[4/3] w-full transition duration-500 group-hover:scale-[1.03] ${
-                        habis ? 'grayscale' : ''
-                    }`}
-                    emoji="🍱"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70" />
-                <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                    <Badge className="border-0 bg-white/90 text-gray-800 backdrop-blur dark:bg-black/60 dark:text-white">
-                        {item.kategori?.icon} {item.kategori?.nama || 'Menu'}
-                    </Badge>
-                </div>
-                <div className="absolute top-3 right-3">
-                    <Badge
-                        className={
-                            habis
-                                ? 'border-0 bg-red-600 text-white'
-                                : 'border-0 bg-emerald-600 text-white'
-                        }
-                    >
-                        {habis ? 'Habis' : `Sisa ${item.porsi_tersedia} porsi`}
-                    </Badge>
-                </div>
-                {habis && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-background/55 backdrop-blur-[1px]">
-                        <span className="rounded-full bg-background px-4 py-1.5 text-xs font-semibold text-foreground shadow">
-                            Stok habis
-                        </span>
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        onDetail(item);
+                    }
+                }}
+                className="group flex cursor-pointer flex-col gap-0 rounded-xl border-0 bg-transparent p-0 shadow-none outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60"
+            >
+                <div className="relative">
+                    <FotoMenu
+                        src={item.foto_url}
+                        alt={item.nama}
+                        className={`aspect-[4/3] w-full transition duration-500 group-hover:scale-[1.03] ${
+                            habis ? 'grayscale' : ''
+                        }`}
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70" />
+                    <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                        <Badge className="border-0 bg-white/90 text-gray-800 backdrop-blur dark:bg-black/60 dark:text-white">
+                            {item.kategori?.icon}{' '}
+                            {item.kategori?.nama || 'Menu'}
+                        </Badge>
                     </div>
-                )}
-                {!habis && (
-                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-emerald-700 opacity-0 shadow transition group-hover:opacity-100 dark:bg-black/70 dark:text-emerald-300">
-                        Lihat detail
-                        <ArrowUpRight className="size-3" />
-                    </span>
-                )}
-            </div>
-
-            <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-base font-semibold text-foreground">
-                        {item.nama}
-                    </h3>
-                    <span className="shrink-0 text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                        {item.harga_format}
-                    </span>
-                </div>
-                <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-                    {item.deskripsi || 'Masakan spesial buatan rumahan.'}
-                </p>
-                {!habis && item.porsi_dipesan > 0 && (
-                    <p className="mt-1 text-[11px] font-medium text-amber-600 dark:text-amber-400">
-                        {item.porsi_dipesan} porsi sedang dipesan
-                    </p>
-                )}
-
-                <div className="mt-3 flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
-                    {jumlahUlasan > 0 ? (
-                        <>
-                            <RatingStars value={rata} />
-                            <span className="font-semibold text-foreground">
-                                {rata.toFixed(1)}
+                    <div className="absolute top-3 right-3">
+                        <Badge
+                            className={
+                                habis
+                                    ? 'border-0 bg-red-600 text-white'
+                                    : 'border-0 bg-emerald-600 text-white'
+                            }
+                        >
+                            {habis
+                                ? 'Habis'
+                                : `Sisa ${item.porsi_tersedia} porsi`}
+                        </Badge>
+                    </div>
+                    {habis && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-background/55 backdrop-blur-[1px]">
+                            <span className="rounded-full bg-background px-4 py-1.5 text-xs font-semibold text-foreground shadow">
+                                Stok habis
                             </span>
-                            <span className="truncate">
-                                ({jumlahUlasan} ulasan)
-                            </span>
-                        </>
-                    ) : (
-                        <>
-                            <Sparkles className="size-3.5 shrink-0 text-amber-500" />
-                            <span className="truncate">
-                                Menu baru · belum ada ulasan
-                            </span>
-                        </>
+                        </div>
+                    )}
+                    {!habis && (
+                        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-emerald-700 opacity-0 shadow transition group-hover:opacity-100 dark:bg-black/70 dark:text-emerald-300">
+                            Lihat detail
+                            <ArrowUpRight className="size-3" />
+                        </span>
                     )}
                 </div>
 
-                <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-                    <div>
-                        <p className="text-[11px] tracking-wide text-muted-foreground uppercase">
-                            Harga
-                        </p>
-                        <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-base font-semibold text-foreground">
+                            {item.nama}
+                        </h3>
+                        <span className="shrink-0 text-sm font-bold text-emerald-600 dark:text-emerald-400">
                             {item.harga_format}
+                        </span>
+                    </div>
+                    <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+                        {item.deskripsi || 'Masakan spesial buatan rumahan.'}
+                    </p>
+                    {!habis && item.porsi_dipesan > 0 && (
+                        <p className="mt-1 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                            {item.porsi_dipesan} porsi sedang dipesan
                         </p>
+                    )}
+
+                    <div className="mt-3 flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
+                        {jumlahUlasan > 0 ? (
+                            <>
+                                <RatingStars value={rata} />
+                                <span className="font-semibold text-foreground">
+                                    {rata.toFixed(1)}
+                                </span>
+                                <span className="truncate">
+                                    ({jumlahUlasan} ulasan)
+                                </span>
+                            </>
+                        ) : (
+                            <>
+                                <Sparkles className="size-3.5 shrink-0 text-amber-500" />
+                                <span className="truncate">
+                                    Menu baru · belum ada ulasan
+                                </span>
+                            </>
+                        )}
                     </div>
 
-                    <Button
-                        type="button"
-                        size="sm"
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            onDetail(item);
-                        }}
-                        className="gap-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white"
-                    >
-                        Detail
-                        <ArrowUpRight className="size-3.5" />
-                    </Button>
+                    <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+                        <div>
+                            <p className="text-[11px] tracking-wide text-muted-foreground uppercase">
+                                Harga
+                            </p>
+                            <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                                {item.harga_format}
+                            </p>
+                        </div>
+
+                        <Button
+                            type="button"
+                            size="sm"
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                onDetail(item);
+                            }}
+                            className="gap-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-950 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white"
+                        >
+                            Detail
+                            <ArrowUpRight className="size-3.5" />
+                        </Button>
+                    </div>
                 </div>
-            </div>
-        </Card>
+            </Card>
+        </CardSpotlight>
     );
 }
 
@@ -544,8 +552,16 @@ export default function Welcome() {
         : null;
     const jamToko =
         pengaturanToko?.jam_buka || pengaturanToko?.jam_tutup
-            ? `${pengaturanToko.jam_buka ?? '—'} – ${pengaturanToko.jam_tutup ?? '—'}`
+            ? `${pengaturanToko.jam_buka ?? 'Belum diatur'} - ${pengaturanToko.jam_tutup ?? 'Belum diatur'}`
             : null;
+    const badgeHero = pengaturanToko?.hero_badge?.trim() ?? '';
+    const jamBuka = pengaturanToko?.jam_buka?.trim() ?? '';
+    const jamTutup = pengaturanToko?.jam_tutup?.trim() ?? '';
+    const hariTutup = pengaturanToko?.hari_tutup?.trim() ?? '';
+    const jamLengkap =
+        jamBuka && jamTutup
+            ? `${jamBuka} - ${jamTutup}`
+            : jamBuka || jamTutup || null;
     const tersediaHariIni = heroMasakans.filter(
         (menu) => (menu.porsi_tersedia ?? 0) > 0,
     ).length;
@@ -701,9 +717,14 @@ export default function Welcome() {
 
     return (
         <>
-            <Head title="UmiqFood — Masakan Rumahan, Pesan Tanpa Repot" />
+            <Head title="UmiqFood | Masakan Rumahan, Pesan Tanpa Repot" />
 
-            <div className="min-h-screen bg-background pb-20 text-foreground sm:pb-0">
+            <div className="relative isolate min-h-screen bg-background pb-20 text-foreground sm:pb-0">
+                <SparklesLayer
+                    className="fixed inset-0 -z-10 opacity-65"
+                    particleDensity={70}
+                    speed={0.32}
+                />
                 {/* Navbar */}
                 <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-xl">
                     <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
@@ -1176,14 +1197,45 @@ export default function Welcome() {
                 <HeroParallax
                     products={heroProducts}
                     header={
-                        <div className="relative max-w-4xl">
+                        <div className="relative isolate max-w-4xl">
+                            <Spotlight
+                                className="-top-40 left-0 md:-top-24 md:left-40"
+                                fill="rgba(16, 185, 129, 0.9)"
+                            />
+                            <SparklesLayer
+                                className="-z-10 opacity-90"
+                                particleDensity={110}
+                                speed={0.45}
+                            />
                             <Badge
                                 variant="outline"
                                 className="gap-2 border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
                             >
-                                <ChefHat className="size-3.5" />
-                                {pengaturanToko.hero_badge ||
-                                    'Masakan rumahan, rasa juara'}
+                                {badgeHero ? (
+                                    <>
+                                        <ChefHat className="size-3.5" />
+                                        {badgeHero}
+                                    </>
+                                ) : jamLengkap ? (
+                                    <>
+                                        <Clock className="size-3.5" />
+                                        <span>Buka {jamLengkap}</span>
+                                        {hariTutup && (
+                                            <>
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="h-3.5 w-px bg-emerald-300 dark:bg-emerald-800"
+                                                />
+                                                <span>Tutup {hariTutup}</span>
+                                            </>
+                                        )}
+                                    </>
+                                ) : (
+                                    <>
+                                        <ShoppingBag className="size-3.5" />
+                                        Pesan online, ambil di outlet
+                                    </>
+                                )}
                             </Badge>
 
                             <h1 className="mt-5 max-w-3xl text-4xl leading-[1.08] font-extrabold tracking-tight text-balance text-foreground sm:text-5xl xl:text-6xl">
@@ -1202,7 +1254,7 @@ export default function Welcome() {
 
                             <p className="mt-4 max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
                                 {pengaturanToko.hero_subjudul ||
-                                    'Pilih menu, pesan dalam hitungan menit, nikmati tanpa repot masak. Semudah itu.'}
+                                    'Pilih menu, pesan dalam hitungan menit, lalu ambil pesananmu di outlet.'}
                             </p>
 
                             <form
@@ -1303,7 +1355,7 @@ export default function Welcome() {
                             {hampirHabis > 0 && (
                                 <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
                                     <Flame className="size-3.5" />
-                                    {hampirHabis} menu hampir habis — pesan
+                                    {hampirHabis} menu hampir habis, pesan
                                     sekarang
                                 </p>
                             )}
@@ -1312,47 +1364,45 @@ export default function Welcome() {
                 />
 
                 {/* Keunggulan */}
-                <section className="border-y border-border/70 bg-muted/30">
-                    <div className="mx-auto grid max-w-7xl gap-3 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-                        {[
-                            {
-                                icon: Utensils,
-                                title: 'Menu beragam',
-                                desc: 'Pilihan masakan rumahan setiap hari.',
-                            },
-                            {
-                                icon: Timer,
-                                title: 'Pesan cepat',
-                                desc: 'Praktis, tanpa antre dan tanpa ribet.',
-                            },
-                            {
-                                icon: ShieldCheck,
-                                title: 'Bahan terjaga',
-                                desc: 'Stok dan resep terkelola dengan rapi.',
-                            },
-                            {
-                                icon: Leaf,
-                                title: 'Rasa rumahan',
-                                desc: 'Dimasak fresh sesuai pesananmu.',
-                            },
-                        ].map((fitur) => (
-                            <div
-                                key={fitur.title}
-                                className="flex items-start gap-3 rounded-xl p-2"
-                            >
-                                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-                                    <fitur.icon className="size-5" />
-                                </span>
-                                <div>
-                                    <p className="text-sm font-semibold">
-                                        {fitur.title}
-                                    </p>
-                                    <p className="text-xs text-muted-foreground">
-                                        {fitur.desc}
-                                    </p>
-                                </div>
-                            </div>
-                        ))}
+                <section className="border-y border-border/70 bg-muted/30 px-4 py-14 sm:px-6 lg:px-8">
+                    <div className="mx-auto max-w-7xl">
+                        <SectionHeading
+                            eyebrow="Kenapa UmiqFood"
+                            title="Dirancang agar makan enak tidak ribet"
+                            description="Dari stok bahan sampai ulasan pelanggan, semuanya tertata supaya kamu tinggal memilih dan memesan."
+                        />
+                        <BentoGrid className="mt-8">
+                            {[
+                                {
+                                    icon: Utensils,
+                                    title: 'Menu beragam',
+                                    desc: 'Pilihan masakan rumahan yang berganti setiap hari, lengkap dengan sisa porsi dan estimasi harga.',
+                                },
+                                {
+                                    icon: Timer,
+                                    title: 'Pesan cepat',
+                                    desc: 'Pesan langsung dari halaman ini, tanpa antre dan tanpa langkah berlebih.',
+                                },
+                                {
+                                    icon: ShieldCheck,
+                                    title: 'Bahan terjaga',
+                                    desc: 'Stok dan resep terkelola rapi, jadi porsi yang tampil selalu akurat.',
+                                },
+                                {
+                                    icon: Leaf,
+                                    title: 'Rasa rumahan',
+                                    desc: 'Dimasak segar sesuai pesananmu, bukan dipanaskan ulang.',
+                                },
+                            ].map((fitur, index) => (
+                                <BentoCard
+                                    key={fitur.title}
+                                    icon={<fitur.icon className="size-5" />}
+                                    title={fitur.title}
+                                    description={fitur.desc}
+                                    beamDelay={index * 2.4}
+                                />
+                            ))}
+                        </BentoGrid>
                     </div>
                 </section>
 
@@ -1366,7 +1416,7 @@ export default function Welcome() {
                             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                                 <SectionHeading
                                     eyebrow="Pilihan hari ini"
-                                    title="Menu yang wajib dicoba"
+                                    title="Pilihan menu hari ini"
                                     description={`${menuUnggulan.length} masakan pilihan yang masih tersedia hari ini.`}
                                 />
                                 <Button
@@ -1438,7 +1488,7 @@ export default function Welcome() {
                         <SectionHeading
                             eyebrow="Menu & Kategori"
                             title="Mau masakan apa hari ini?"
-                            description={`Pilih kategori untuk menyaring menu — ${hasilFilter.length} dari ${masakans.length} masakan siap dipesan.`}
+                            description={`Pilih kategori untuk menyaring menu. ${hasilFilter.length} dari ${masakans.length} masakan siap dipesan.`}
                         />
 
                         <div
@@ -2124,7 +2174,7 @@ export default function Welcome() {
                                 Pesan dalam 3 langkah
                             </h2>
                             <p className="mt-2 text-sm text-emerald-100 sm:text-base">
-                                Semudah itu, masakan siap dinikmati.
+                                Tiga langkah, pesananmu siap diambil.
                             </p>
                         </div>
 
@@ -2199,7 +2249,7 @@ export default function Welcome() {
                                 <Brand />
                                 <p className="mt-4 max-w-xs text-sm text-muted-foreground">
                                     {pengaturanToko?.tagline ||
-                                        'Masakan rumahan favorit, pesan di mana aja. Dibuat sederhana agar kamu bisa fokus menikmati makanan.'}
+                                        'Masakan rumahan favorit, dipesan dari mana saja. Alurnya sederhana supaya kamu bisa fokus menikmati makanan.'}
                                 </p>
 
                                 {(pengaturanToko?.alamat ||
@@ -2366,13 +2416,7 @@ export default function Welcome() {
                                 © {new Date().getFullYear()} UmiqFood. Semua hak
                                 dilindungi.
                             </p>
-                            <p>
-                                Dibuat dengan{' '}
-                                <span className="text-emerald-600 dark:text-emerald-400">
-                                    ♥
-                                </span>{' '}
-                                untuk pencinta masakan rumahan.
-                            </p>
+                            <p>Dibuat untuk pencinta masakan rumahan.</p>
                         </div>
                     </div>
                 </footer>

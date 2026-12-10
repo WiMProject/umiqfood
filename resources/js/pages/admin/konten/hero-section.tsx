@@ -1,5 +1,5 @@
 import { useForm } from '@inertiajs/react';
-import { Megaphone, Save, Sparkles } from 'lucide-react';
+import { Clock, Megaphone, Save, ShoppingBag, Sparkles } from 'lucide-react';
 
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
@@ -16,12 +16,21 @@ interface Props {
 export function HeroSection({ pengaturan }: Props) {
     const { data, setData, put, processing, errors, recentlySuccessful } =
         useForm({
-            hero_badge: pengaturan.hero_badge ?? 'Masakan rumahan, rasa juara',
+            hero_badge: pengaturan.hero_badge ?? '',
             hero_judul: pengaturan.hero_judul ?? '',
             hero_subjudul: pengaturan.hero_subjudul ?? '',
             hero_cta_text: pengaturan.hero_cta_text ?? 'Lihat menu',
             hero_cta_url: pengaturan.hero_cta_url ?? '#menu',
         });
+
+    const jamBuka = pengaturan.jam_buka?.trim() ?? '';
+    const jamTutup = pengaturan.jam_tutup?.trim() ?? '';
+    const hariTutup = pengaturan.hari_tutup?.trim() ?? '';
+    const jamPratinjau =
+        jamBuka && jamTutup
+            ? `${jamBuka} - ${jamTutup}`
+            : jamBuka || jamTutup || null;
+    const badgePratinjau = data.hero_badge.trim();
 
     const simpan = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -53,7 +62,7 @@ export function HeroSection({ pengaturan }: Props) {
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     <div className="grid gap-1.5 sm:col-span-2">
                         <Label htmlFor="hero_badge">
-                            Badge (kecil di atas judul)
+                            Badge kecil (opsional)
                         </Label>
                         <Input
                             id="hero_badge"
@@ -61,9 +70,13 @@ export function HeroSection({ pengaturan }: Props) {
                             onChange={(event) =>
                                 setData('hero_badge', event.target.value)
                             }
-                            placeholder="Masakan rumahan, rasa juara"
+                            placeholder="Contoh: Promo akhir pekan"
                             className="h-10 rounded-xl"
                         />
+                        <p className="text-[11px] text-muted-foreground">
+                            Kosongkan untuk menampilkan jam buka toko secara
+                            otomatis.
+                        </p>
                         <InputError message={errors.hero_badge} />
                     </div>
 
@@ -157,8 +170,31 @@ export function HeroSection({ pengaturan }: Props) {
 
                 <div className="mt-5 rounded-xl border border-border/70 bg-muted/30 p-4">
                     <Badge className="gap-1.5 border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300">
-                        <Sparkles className="size-3" />
-                        {data.hero_badge || 'Masakan rumahan, rasa juara'}
+                        {badgePratinjau ? (
+                            <>
+                                <Sparkles className="size-3" />
+                                {badgePratinjau}
+                            </>
+                        ) : jamPratinjau ? (
+                            <>
+                                <Clock className="size-3" />
+                                <span>Buka {jamPratinjau}</span>
+                                {hariTutup && (
+                                    <>
+                                        <span
+                                            aria-hidden="true"
+                                            className="h-3 w-px bg-emerald-300 dark:bg-emerald-800"
+                                        />
+                                        <span>Tutup {hariTutup}</span>
+                                    </>
+                                )}
+                            </>
+                        ) : (
+                            <>
+                                <ShoppingBag className="size-3" />
+                                Pesan online, ambil di outlet
+                            </>
+                        )}
                     </Badge>
                     <h3 className="mt-3 text-xl font-extrabold tracking-tight text-foreground">
                         {data.hero_judul ||
@@ -166,7 +202,7 @@ export function HeroSection({ pengaturan }: Props) {
                     </h3>
                     <p className="mt-2 text-sm text-muted-foreground">
                         {data.hero_subjudul ||
-                            'Pilih menu, pesan dalam hitungan menit, nikmati tanpa repot masak.'}
+                            'Pilih menu, pesan dalam hitungan menit, lalu ambil pesananmu di outlet.'}
                     </p>
                     <Button
                         size="sm"

@@ -38,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
             ];
 
             return (new MailMessage)
-                ->subject('Verifikasi alamat email — UmiqFood')
+                ->subject('Verifikasi alamat email - UmiqFood')
                 ->view('emails.verify-email', $data)
                 ->text('emails.verify-email-text', $data);
         });

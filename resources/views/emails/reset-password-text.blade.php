@@ -9,5 +9,5 @@ Tautan ini berlaku selama {{ $expire }} menit. Demi keamanan, jangan bagikan tau
 
 Kalau kamu tidak meminta ganti kata sandi, abaikan email ini saja. Kata sandi tetap seperti semula dan akunmu aman.
 
-© {{ date('Y') }} UmiqFood — masakan rumahan, diambil saat siap.
+© {{ date('Y') }} UmiqFood. Masakan rumahan, diambil saat siap.
 Bayar cash atau QRIS · tanpa biaya antar.

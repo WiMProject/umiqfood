@@ -265,7 +265,7 @@
                     </tr>
                     <tr>
                         <td class="footer" style="padding:22px 24px;border-top:1px solid #d1fae5;background-color:#f7fefb;color:#6b7280;font-size:12px;text-align:center;">
-                            © {{ date('Y') }} UmiqFood — masakan rumahan, diambil saat siap.<br>
+                            © {{ date('Y') }} UmiqFood. Masakan rumahan, diambil saat siap.<br>
                             <span class="footer-links" style="color:#059669;font-weight:600;">Bayar cash atau QRIS · tanpa biaya antar</span>
                         </td>
                     </tr>

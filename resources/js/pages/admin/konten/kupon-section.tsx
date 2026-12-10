@@ -891,8 +891,8 @@ export function KuponSection({ kupons }: Props) {
                             Riwayat pemakaian {riwayatKupon?.kode}
                         </DialogTitle>
                         <DialogDescription>
-                            {riwayatKupon?.nama || 'Kupon'} — daftar pesanan
-                            yang memakai kupon ini.
+                            {riwayatKupon?.nama || 'Kupon'}: daftar pesanan yang
+                            memakai kupon ini.
                         </DialogDescription>
                     </DialogHeader>
 
